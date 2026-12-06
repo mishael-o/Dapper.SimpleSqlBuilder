@@ -8,7 +8,7 @@ internal interface IFluentBuilderFormatter : IFluentBuilder
 
     void EndClauseAction();
 
-    bool IsClauseActionEnabled(ClauseAction action);
+    bool IsClauseActionEnabled(ClauseAction clauseAction);
 
-    void StartClauseAction(ClauseAction action);
+    void StartClauseAction(ClauseAction clauseAction);
 }

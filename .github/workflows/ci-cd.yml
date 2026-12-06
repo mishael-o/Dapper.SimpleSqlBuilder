@@ -48,8 +48,8 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
+            11.x
             10.x
-            8.x
       - name: Install Mono
         run: sudo apt-get install -y mono-complete
       - name: Restore dependencies
@@ -184,7 +184,7 @@ jobs:
       run:
         working-directory: docs/github-pages
     env:
-      docfx_version: 2.78.5
+      docfx_version: 2.82.0
       siteSubpath: ${{ github.event.repository.name }}
 
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
@@ -212,7 +212,9 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.x
+          dotnet-version: |
+            11.x
+            10.x
       - name: Install DocFX
         run: dotnet tool update -g docfx --version ${{ env.docfx_version }}
       - name: Restore solution for DocFX metadata
