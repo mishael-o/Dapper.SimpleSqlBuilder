@@ -12,10 +12,15 @@ internal sealed partial class SqlBuilder : Builder
     private readonly SqlFormatter sqlFormatter;
 
     public SqlBuilder(ParameterOptions parameterOptions, FormattableString? formattable = null)
+        : this(parameterOptions, formattable?.Format.Length ?? 0)
     {
-        stringBuilder = new();
-        sqlFormatter = new(parameterOptions);
         AppendFormattable(formattable);
+    }
+
+    public SqlBuilder(ParameterOptions parameterOptions, int capacity)
+    {
+        stringBuilder = new(capacity);
+        sqlFormatter = new(parameterOptions);
     }
 
     public override string Sql

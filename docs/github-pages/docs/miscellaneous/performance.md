@@ -29,29 +29,29 @@ Legends:
 
 | Method                           | Runtime            | Categories   | Mean        | Ratio | Allocated |
 |--------------------------------- |------------------- |------------- |------------:|------:|----------:|
-| SqlBuilder (Dapper)              | .NET 11.0          | Simple query |    337.8 ns |  1.00 |   2.91 KB |
-| Builder                          | .NET 11.0          | Simple query |    486.3 ns |  1.44 |   4.22 KB |
-| FluentBuilder                    | .NET 11.0          | Simple query |    534.1 ns |  1.58 |    4.3 KB |
-| Builder (Reuse parameters)       | .NET 11.0          | Simple query |    702.1 ns |  2.08 |   4.45 KB |
-| FluentBuilder (Reuse parameters) | .NET 11.0          | Simple query |    769.5 ns |  2.28 |   4.54 KB |
+| SqlBuilder (Dapper)              | .NET 11.0          | Simple query |    341.2 ns |  1.00 |   2.91 KB |
+| Builder                          | .NET 11.0          | Simple query |    415.9 ns |  1.22 |   3.92 KB |
+| FluentBuilder                    | .NET 11.0          | Simple query |    538.7 ns |  1.58 |    4.3 KB |
+| Builder (Reuse parameters)       | .NET 11.0          | Simple query |    714.7 ns |  2.09 |   4.45 KB |
+| FluentBuilder (Reuse parameters) | .NET 11.0          | Simple query |    774.4 ns |  2.27 |   4.54 KB |
 |                                  |                    |              |             |       |           |
-| SqlBuilder (Dapper)              | .NET Framework 4.8 | Simple query |    866.0 ns |  1.00 |   3.16 KB |
-| Builder                          | .NET Framework 4.8 | Simple query |  1,646.7 ns |  1.90 |   5.32 KB |
-| FluentBuilder                    | .NET Framework 4.8 | Simple query |  1,888.1 ns |  2.18 |   5.25 KB |
-| Builder (Reuse parameters)       | .NET Framework 4.8 | Simple query |  2,144.0 ns |  2.48 |   5.23 KB |
-| FluentBuilder (Reuse parameters) | .NET Framework 4.8 | Simple query |  2,393.6 ns |  2.76 |   5.16 KB |
+| SqlBuilder (Dapper)              | .NET Framework 4.8 | Simple query |    871.0 ns |  1.00 |   3.16 KB |
+| Builder                          | .NET Framework 4.8 | Simple query |  1,553.6 ns |  1.78 |   5.04 KB |
+| FluentBuilder                    | .NET Framework 4.8 | Simple query |  1,901.6 ns |  2.18 |   5.25 KB |
+| Builder (Reuse parameters)       | .NET Framework 4.8 | Simple query |  2,167.6 ns |  2.49 |   5.23 KB |
+| FluentBuilder (Reuse parameters) | .NET Framework 4.8 | Simple query |  2,404.9 ns |  2.76 |   5.16 KB |
 |                                  |                    |              |             |       |           |
 |                                  |                    |              |             |       |           |
-| SqlBuilder (Dapper)              | .NET 11.0          | Large query  |  3,952.0 ns |  1.00 |  42.41 KB |
-| Builder                          | .NET 11.0          | Large query  |  6,491.3 ns |  1.64 |  44.47 KB |
-| FluentBuilder                    | .NET 11.0          | Large query  |  7,265.9 ns |  1.84 |   44.3 KB |
-| Builder (Reuse parameters)       | .NET 11.0          | Large query  |  5,128.2 ns |  1.30 |  19.74 KB |
-| FluentBuilder (Reuse parameters) | .NET 11.0          | Large query  |  5,710.1 ns |  1.44 |  19.59 KB |
+| SqlBuilder (Dapper)              | .NET 11.0          | Large query  |  4,048.2 ns |  1.00 |  42.41 KB |
+| Builder                          | .NET 11.0          | Large query  |  6,841.2 ns |  1.69 |  43.45 KB |
+| FluentBuilder                    | .NET 11.0          | Large query  |  7,337.5 ns |  1.81 |   44.3 KB |
+| Builder (Reuse parameters)       | .NET 11.0          | Large query  |  5,332.0 ns |  1.32 |  19.74 KB |
+| FluentBuilder (Reuse parameters) | .NET 11.0          | Large query  |  5,697.1 ns |  1.41 |  19.59 KB |
 |                                  |                    |              |             |       |           |
-| SqlBuilder (Dapper)              | .NET Framework 4.8 | Large query  |  9,629.0 ns |  1.00 |  46.78 KB |
-| Builder                          | .NET Framework 4.8 | Large query  | 23,135.7 ns |  2.40 |  61.98 KB |
-| FluentBuilder                    | .NET Framework 4.8 | Large query  | 27,981.4 ns |  2.91 |  68.44 KB |
-| Builder (Reuse parameters)       | .NET Framework 4.8 | Large query  | 16,056.8 ns |  1.67 |  22.93 KB |
-| FluentBuilder (Reuse parameters) | .NET Framework 4.8 | Large query  | 20,387.2 ns |  2.12 |  29.38 KB |
+| SqlBuilder (Dapper)              | .NET Framework 4.8 | Large query  |  9,913.4 ns |  1.00 |  46.78 KB |
+| Builder                          | .NET Framework 4.8 | Large query  | 22,874.7 ns |  2.31 |     61 KB |
+| FluentBuilder                    | .NET Framework 4.8 | Large query  | 27,837.2 ns |  2.81 |  68.44 KB |
+| Builder (Reuse parameters)       | .NET Framework 4.8 | Large query  | 16,059.0 ns |  1.62 |  22.93 KB |
+| FluentBuilder (Reuse parameters) | .NET Framework 4.8 | Large query  | 20,356.8 ns |  2.05 |  29.38 KB |
 
 Refer to the [benchmark project](https://github.com/mishael-o/Dapper.SimpleSqlBuilder/tree/main/src/Benchmark/SimpleSqlBuilder.BenchMark) for more information.

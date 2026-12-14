@@ -48,6 +48,34 @@ public class BuilderTests
         sut.GetValue<IEnumerable<int>>("pc1_").ShouldBe(ages);
     }
 
+    [Theory]
+    [AutoData]
+    public void Constructor_AppendsSqlLongerThanCapacity_ReturnsSqlBuilder(int id, string name)
+    {
+        // Arrange
+        const string expectedSql = "SELECT * FROM TABLE WHERE ID = @p0 AND NAME = @p1";
+
+        var parameterOptions = new ParameterOptions(
+            SimpleBuilderSettings.Instance.DatabaseParameterNameTemplate,
+            SimpleBuilderSettings.Instance.DatabaseParameterPrefix,
+            SimpleBuilderSettings.Instance.CollectionParameterFormat,
+            SimpleBuilderSettings.Instance.ReuseParameters);
+
+        var sut = new SqlBuilder(parameterOptions, 8);
+
+        // Act
+        sut.AppendLiteral("SELECT * FROM TABLE WHERE ID = ");
+        sut.AppendFormatted(id);
+        sut.AppendLiteral(" AND NAME = ");
+        sut.AppendFormatted(name);
+
+        // Assert
+        sut.Sql.ShouldBe(expectedSql);
+        sut.ParameterNames.Count().ShouldBe(2);
+        sut.GetValue<int>("p0").ShouldBe(id);
+        sut.GetValue<string>("p1").ShouldBe(name);
+    }
+
 #if !NET8_0_OR_GREATER
 
     [Fact]

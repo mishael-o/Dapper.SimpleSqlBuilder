@@ -70,6 +70,32 @@ public sealed class SimpleBuilderSettingsTests : IDisposable
         sut.GetValue<int>($"{parameterNameTemplate}0").ShouldBe(id);
     }
 
+#if NET8_0_OR_GREATER
+
+    [Fact]
+    public void Create_CreatesBuilderWithCapacityUsingConfiguredSettings_ReturnsSqlBuilder()
+    {
+        // Arrange
+        const int id = 10;
+        const string expectedSql = "SELECT * FROM TABLE WHERE ID = :param0 OR PARENT_ID = :param0";
+
+        SimpleBuilderSettings.Configure(parameterNameTemplate: "param", parameterPrefix: ":", reuseParameters: true);
+
+        // Act
+        var sut = SimpleBuilder.Create(16);
+        sut.AppendLiteral("SELECT * FROM TABLE WHERE ID = ");
+        sut.AppendFormatted(id);
+        sut.AppendLiteral(" OR PARENT_ID = ");
+        sut.AppendFormatted(id);
+
+        // Assert
+        sut.Sql.ShouldBe(expectedSql);
+        sut.ParameterNames.Count().ShouldBe(1);
+        sut.GetValue<int>("param0").ShouldBe(id);
+    }
+
+#endif
+
     [Theory]
     [InlineData("param", ":", "List{0}", true, true)]
     public void Configure_ConfiguresAllSettings_ReturnsVoid(
