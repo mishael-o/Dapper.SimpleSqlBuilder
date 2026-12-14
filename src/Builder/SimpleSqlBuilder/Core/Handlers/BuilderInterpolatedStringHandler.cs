@@ -7,18 +7,16 @@ namespace Dapper.SimpleSqlBuilder;
 [InterpolatedStringHandler]
 public ref struct BuilderInterpolatedStringHandler
 {
-    private readonly IBuilderFormatter? formatter;
+    private readonly SqlBuilder? formatter;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BuilderInterpolatedStringHandler"/> struct.
     /// </summary>
     /// <param name="literalLength">The number of constant characters outside of interpolation expressions in the interpolated string.</param>
     /// <param name="formattedCount">The number of interpolation expressions in the interpolated string.</param>
-    /// <exception cref="InvalidOperationException">Thrown when created builder does not implement <see cref="IBuilderFormatter"/>.</exception>
     public BuilderInterpolatedStringHandler(int literalLength, int formattedCount)
     {
-        formatter = SimpleBuilder.Create() as IBuilderFormatter
-            ?? throw new InvalidOperationException($"{nameof(SimpleBuilder)}.{nameof(SimpleBuilder.Create)} does not return a builder that implements {nameof(IBuilderFormatter)}.");
+        formatter = SimpleBuilder.Create(literalLength);
     }
 
     /// <summary>
@@ -49,7 +47,7 @@ public ref struct BuilderInterpolatedStringHandler
     {
         return formatter is null
             ? throw new InvalidOperationException($"The {nameof(formatter)} is null. Ensure {nameof(BuilderInterpolatedStringHandler)} is properly initialized.")
-            : (Builder)formatter;
+            : formatter;
     }
 }
 #endif

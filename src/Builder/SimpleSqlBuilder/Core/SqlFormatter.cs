@@ -26,9 +26,9 @@ internal sealed class SqlFormatter : IFormatProvider, ICustomFormatter
             : null;
     }
 
-    public string Format(string? format, object? value, IFormatProvider? formatProvider)
+    public string Format(string? format, object? arg, IFormatProvider? formatProvider)
     {
-        if (value is FormattableString formattableString)
+        if (arg is FormattableString formattableString)
         {
             return formattableString.ArgumentCount == 0
                 ? formattableString.Format
@@ -37,20 +37,20 @@ internal sealed class SqlFormatter : IFormatProvider, ICustomFormatter
 
         if (Constants.RawFormat.Equals(format, StringComparison.OrdinalIgnoreCase))
         {
-            return value?.ToString() ?? string.Empty;
+            return arg?.ToString() ?? string.Empty;
         }
 
-        if (value is SimpleParameterInfo parameterInfo)
+        if (arg is SimpleParameterInfo parameterInfo)
         {
             return AddParameterInfo(parameterInfo);
         }
 
-        if (value is null || !parameterOptions.ReuseParameters)
+        if (arg is null || !parameterOptions.ReuseParameters)
         {
-            return AppendParameterPrefix(AddValue(value));
+            return AppendParameterPrefix(AddValue(arg));
         }
 
-        return AddReusableValue(value);
+        return AddReusableValue(arg);
     }
 
     public void FormatTo<T>(StringBuilder destination, T? value, string? format = null)

@@ -1,0 +1,9 @@
+<Project>
+
+    <!-- The .NET 11 SDK does not run .NET Framework apps with Mono on Linux. Set the run command to run the tests with Mono.
+         See https://learn.microsoft.com/dotnet/core/compatibility/sdk/11/mono-launch-target-removed -->
+    <PropertyGroup Label="MonoRunCommandPropertyGroup" Condition="'$(IsTestProject)' == 'true' AND '$(TargetFrameworkIdentifier)' == '.NETFramework' AND '$(OS)' != 'Windows_NT'">
+        <RunCommand Condition="'$(RunCommand)' == ''">mono</RunCommand>
+        <RunArguments Condition="'$(RunArguments)' == ''">&quot;$(TargetPath)&quot; $(StartArguments)</RunArguments>
+    </PropertyGroup>
+</Project>

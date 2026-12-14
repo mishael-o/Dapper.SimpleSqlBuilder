@@ -1,8 +1,8 @@
 ﻿namespace Dapper.SimpleSqlBuilder;
 
-/// <summary>
+/// <content>
 /// Implements the <see cref="IBuilderFormatter"/> interface for the <see cref="SqlBuilder"/> type.
-/// </summary>
+/// </content>
 internal sealed partial class SqlBuilder : IBuilderFormatter
 {
     public void AppendControl(ControlType controlType)

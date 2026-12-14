@@ -1,8 +1,8 @@
 ﻿namespace Dapper.SimpleSqlBuilder.FluentBuilder;
 
-/// <summary>
+/// <content>
 /// Implements the <see cref="IFluentBuilderFormatter"/> interface for the <see cref="FluentSqlBuilder"/> type.
-/// </summary>
+/// </content>
 internal sealed partial class FluentSqlBuilder : IFluentBuilderFormatter
 {
     public void AppendFormatted<T>(T value, string? format = null)

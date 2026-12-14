@@ -2,9 +2,9 @@
 
 namespace Dapper.SimpleSqlBuilder.FluentBuilder;
 
-/// <summary>
+/// <content>
 /// Implements <see cref="ISimpleFluentBuilder"/> and <see cref="ISimpleFluentBuilderEntry"/> interfaces for the <see cref="FluentSqlBuilder"/> type.
-/// </summary>
+/// </content>
 internal sealed partial class FluentSqlBuilder : ISimpleFluentBuilder, ISimpleFluentBuilderEntry
 {
     public string Sql

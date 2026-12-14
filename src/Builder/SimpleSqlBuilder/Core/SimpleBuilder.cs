@@ -45,6 +45,14 @@ public static class SimpleBuilder
             useLowerCaseClauses ?? SimpleBuilderSettings.Instance.UseLowerCaseClauses);
     }
 
+#if NET8_0_OR_GREATER
+    internal static SqlBuilder Create(int capacity)
+    {
+        var parameterOptions = CreateParameterOptions(null, null);
+        return new SqlBuilder(parameterOptions, capacity);
+    }
+#endif
+
     private static ParameterOptions CreateParameterOptions(string? parameterPrefix, bool? reuseParameters)
     {
         if (string.IsNullOrWhiteSpace(parameterPrefix))
